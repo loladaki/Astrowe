@@ -459,7 +459,6 @@ button { font-family: inherit; cursor: pointer; border-radius: var(--r2); }
   padding: var(--s2) 0; border-bottom: 1px solid var(--border);
 }
 .hl:last-child { border-bottom: none; }
-.hl-icon { font-size: var(--t-md); }
 .hl-name { font-size: var(--t-sm); font-weight: 600; }
 .hl-text { font-size: var(--t-sm); color: var(--dim); }
 

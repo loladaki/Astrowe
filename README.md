@@ -41,9 +41,21 @@ Dois perfis: **céu profundo** (exige escuridão astronómica, a Lua pesa muito)
   qualidade. Alinhado com as barras dos objectos, para cruzar informação
 - **Lua desenhada** com o terminador real, não um ícone genérico
 - **Chuveiros de meteoros** e posição do **núcleo da Via Láctea**
+- **Passagens visíveis da ISS** na noite, e quando volta a ser visível se a
+  temporada estiver fechada
+- **Resumo da noite** em texto, pronto a copiar ou partilhar
 - Métricas do observador: risco de orvalho, temperatura e sensação térmica
 - **Locais guardados** e comparação lado a lado, noite a noite
 - Pesquisa com sugestões e selector de mapa para sítios sem nome
+
+### Mapa e escuridão do céu
+
+- **Camada de poluição luminosa** sobre o mapa (atlas de David Lorenz), para se
+  ver de relance onde o céu é escuro
+- Clicar num ponto mostra o **Bortle e o SQM** desse sítio
+- **Sugestão de sítios mais escuros por perto**: dá o compromisso entre
+  distância e escuridão — do mais próximo e um pouco melhor ao mais longe e mais
+  escuro — cada um com a distância, a direção e quantos níveis de Bortle ganha
 
 ## Correr localmente
 

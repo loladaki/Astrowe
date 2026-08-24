@@ -706,7 +706,7 @@ async function loadForecast(keepDate) {
     saveBtn.hidden = false;
     setStatus("");
   } catch (e) {
-    setStatus(`⚠️ ${e.message}`);
+    setStatus(`${e.message}`);
   } finally {
     clearTimeout(waking);
   }
@@ -1137,24 +1137,23 @@ function buildHighlights(n) {
   const iss = n.iss_passes || [];
   if (!n.meteor_shower && !n.milky_way && !iss.length) return null;
   const box = el("div", "highlights");
-  const add = (icon, name, text) => {
+  const add = (name, text) => {
     const row = el("div", "hl");
-    row.append(el("span", "hl-icon", icon), el("span", "hl-name", name),
-               el("span", "hl-text", text));
+    row.append(el("span", "hl-name", name), el("span", "hl-text", text));
     box.append(row);
   };
   if (n.meteor_shower) {
     const m = n.meteor_shower;
-    add("☄️", m.name,
+    add(m.name,
       `${m.summary} Radiant at ${Math.round(m.radiant_altitude_deg)}° ${m.radiant_direction}.`);
   }
   if (n.milky_way) {
     const g = n.milky_way;
-    add("🌌", "Milky Way",
+    add("Milky Way",
       `${g.summary}${g.transit_time ? ` Highest at ${hhmm(g.transit_time)}.` : ""}`);
   }
   for (const p of iss) {
-    add("🛰️", "ISS pass",
+    add("ISS pass",
       `${hhmm(p.start)}–${hhmm(p.end)}, peaks ${Math.round(p.peak_altitude_deg)}° `
       + `to the ${p.peak_direction} (rises ${p.rise_direction}, sets ${p.set_direction}).`);
   }
@@ -1184,8 +1183,7 @@ function buildISSOutlook(data) {
   }
   const box = el("div", "highlights");
   const row = el("div", "hl");
-  row.append(el("span", "hl-icon", "🛰️"), el("span", "hl-name", "ISS"),
-             el("span", "hl-text", text));
+  row.append(el("span", "hl-name", "ISS"), el("span", "hl-text", text));
   box.append(row);
   return block("Space station (ISS)", box);
 }
@@ -1539,19 +1537,19 @@ form.addEventListener("submit", async (e) => {
     current = await geocode(name);
     await loadForecast();
   } catch (err) {
-    setStatus(`⚠️ ${err.message}`);
+    setStatus(`${err.message}`);
   }
 });
 
 geoBtn.addEventListener("click", () => {
-  if (!navigator.geolocation) { setStatus("⚠️ Your browser doesn't support geolocation."); return; }
+  if (!navigator.geolocation) { setStatus("Your browser doesn't support geolocation."); return; }
   setStatus("Getting your location…");
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       current = { lat: pos.coords.latitude, lon: pos.coords.longitude, label: "your location" };
       loadForecast();
     },
-    () => setStatus("⚠️ Couldn't get your location."),
+    () => setStatus("Couldn't get your location."),
   );
 });
 
@@ -1695,10 +1693,9 @@ function initMap() {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
 
-  // A "cunha" do Astrowe: camada de poluição luminosa por cima do mapa, para
-  // se ver ONDE está escuro antes de escolher o sítio. Tiles do Atlas de David
-  // Lorenz (VIIRS 2024) — o mesmo dataset livre que a comunidade usa. tileSize
-  // 1024 + zoomOffset −2 são o esquema próprio dele (não mexer).
+  // Camada de poluição luminosa por cima do mapa, para se ver onde está escuro
+  // antes de escolher o sítio. Tiles do atlas de David Lorenz (VIIRS 2024).
+  // tileSize 1024 e zoomOffset −2 são o esquema desses tiles.
   const lightPollution = L.tileLayer(
     "https://djlorenz.github.io/astronomy/image_tiles/tiles2024/tile_{z}_{x}_{y}.png", {
       minZoom: 2, maxNativeZoom: 8, maxZoom: 19, tileSize: 1024, zoomOffset: -2,
@@ -1708,7 +1705,7 @@ function initMap() {
         + 'target="_blank" rel="noopener">D. Lorenz</a>',
     }).addTo(map);
 
-  // Toggle da camada — fica ligada por defeito (é o que interessa mostrar).
+  // Toggle da camada; fica ligada por defeito.
   L.control.layers(null, { "Light pollution": lightPollution },
                    { collapsed: false }).addTo(map);
   addMapLegend();
@@ -1763,8 +1760,8 @@ async function showPointDarkness(lat, lon) {
 
 const DARKER_RADIUS_KM = 40;
 
-/** A "cunha": sugerir sítios mais escuros por perto. Parte do ponto escolhido
- *  (ou da localização atual, ou do centro do mapa) e pede ao backend. */
+/** Sugerir sítios mais escuros por perto. Parte do ponto escolhido (ou da
+ *  localização atual, ou do centro do mapa) e pede ao backend. */
 async function findDarkerNearby() {
   const c = map && map.getCenter();
   const origin = picked

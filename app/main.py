@@ -121,10 +121,10 @@ async def darker_nearby(
     lon: float = Query(..., ge=-180, le=180),
     radius_km: float = Query(30.0, ge=5.0, le=100.0),
 ):
-    """Sítios mais escuros do que este ponto, dentro de `radius_km` — a "cunha".
+    """Sítios mais escuros do que este ponto, dentro de `radius_km`.
 
     On-demand (o utilizador carrega no botão), para não gastar quota do
-    lightpollutionmap.info em cada previsão. Ver `darksky.darker_nearby`.
+    lightpollutionmap.info em cada previsão. Ver darksky.darker_nearby.
     """
     return await darksky.darker_nearby(lat, lon, radius_km)
 
