@@ -55,10 +55,9 @@ def _parse_tle(text: str) -> tuple[str, str] | None:
 def _http_get_tle(url: str) -> str:
     """GET do texto de um TLE, forçando IPv4 e com User-Agent próprio.
 
-    ⚠️ IPv4 forçado (`local_address="0.0.0.0"`): em datacenters como o Render, o
+    IPv4 forçado (local_address="0.0.0.0"): em datacenters como o Render o
     domínio resolvia para IPv6 sem rota e a ligação ficava pendurada até ao
-    timeout (o `timed out` que fazia a ISS nunca aparecer em produção). Vincular
-    o socket a IPv4 evita esse impasse.
+    timeout; vincular o socket a IPv4 evita esse impasse.
     """
     transport = httpx.HTTPTransport(local_address="0.0.0.0")
     with httpx.Client(timeout=FETCH_TIMEOUT_S, transport=transport,
@@ -166,9 +165,8 @@ def next_visible_pass(lat: float, lon: float, offset_seconds: int,
     que comece depois de `after` (hora local). None se não houver nenhuma no
     horizonte — a ISS está fora da temporada de visibilidade deste sítio.
 
-    ⚠️ A data/hora é **aproximada** a semanas de distância: o TLE envelhece e a
-    propagação SGP4 acumula erro. Serve para "por volta de quando volta", não
-    para cronometrar.
+    A data/hora é aproximada a semanas de distância: o TLE envelhece e a
+    propagação SGP4 acumula erro; serve para saber por volta de quando volta.
     """
     tle = tle or fetch_iss_tle()
     if tle is None:

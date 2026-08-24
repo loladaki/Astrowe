@@ -1,12 +1,12 @@
-"""Sugerir um sítio mais escuro por perto — a "cunha" do Astrowe.
+"""Sugerir um sítio mais escuro por perto, a partir de um ponto.
 
-A partir de um ponto, amostra alguns candidatos em anéis à volta, consulta a
-poluição luminosa de cada um (reutilizando `lightpollution.fetch`, que faz cache
-e degrada em silêncio) e devolve os mais escuros — com distância e direção.
+Amostra candidatos em anéis à volta, consulta a poluição luminosa de cada um
+(reutilizando lightpollution.fetch, que faz cache e degrada em silêncio) e
+devolve os mais escuros, com distância e direção.
 
-Notas de custo: os candidatos são poucos e a poluição luminosa é estática, por
-isso a cache do `lightpollution` absorve a maior parte dos pedidos repetidos. A
-concorrência é limitada para não martelar a API do lightpollutionmap.info.
+Os candidatos são poucos e a poluição luminosa é estática, por isso a cache do
+lightpollution absorve os pedidos repetidos; a concorrência fica limitada para
+não sobrecarregar a API do lightpollutionmap.info.
 """
 from __future__ import annotations
 
